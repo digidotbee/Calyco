@@ -1,5 +1,7 @@
 # CALYCO
 
+[View the live site](https://digidotbee.github.io/Calyco/)
+
 The CALYCO company website is a single static page with a burgundy glass wordmark, an About panel, and a clock set to Las Vegas time. The reflection plays once and respects reduced-motion preferences.
 
 ## Preview the site
@@ -24,11 +26,17 @@ Visit [localhost:8000](http://127.0.0.1:8000) and press Ctrl+C in the terminal t
 
 All assets are included. The page requires no build step, database, API keys, or external font service. Only the files in `dist/` are needed for hosting.
 
-## Deploy when ready
+## Publish updates on GitHub Pages
 
-This repository contains no deployment automation. Before launch, confirm the company name and About text, then check the page on a phone and a desktop.
+GitHub Pages serves the root of the [gh-pages branch](https://github.com/digidotbee/Calyco/tree/gh-pages). Changes to `main` stay out of the live site until you publish them.
 
-For [Cloudflare Pages](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/), connect this repository when ready to publish and use these settings.
+1. Preview the updated `dist/` folder on `main`.
+2. Copy the contents of `dist/` to the root of `gh-pages` so `index.html` sits at the top level. Keep the empty `.nojekyll` file.
+3. Commit and push to `gh-pages`. Check the [Pages deployment](https://github.com/digidotbee/Calyco/actions), then test the lettering, About panel, and clock on the live site.
+
+## Optional Cloudflare Pages setup
+
+If you move the site to [Cloudflare Pages](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/), connect this repository and use these settings.
 
 | Setting | Value |
 | --- | --- |
