@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+.wrangler/
+.openai/
+node_modules/
+*.log

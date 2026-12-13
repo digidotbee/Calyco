@@ -1,0 +1,189 @@
+@font-face {
+  font-family: 'DM Sans';
+  src: url('type/DMSans_400Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Newsreader;
+  src: url('type/newsreader.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --ink: #312927;
+  --claret: #680f20;
+  --margin: clamp(1.4rem, 4.25vw, 5rem);
+  font: 100%/1.5 'DM Sans', Arial, sans-serif;
+  background: #f8f8f6;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+body, h1, h2, p { margin: 0; }
+[hidden] { display: none !important; }
+::selection { background-color: #dec6c9; color: #300510; }
+.page {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  padding: 0 var(--margin);
+  overflow: clip;
+  isolation: isolate;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 54% 45%, #ffffff80, transparent 62%),
+    linear-gradient(126deg, #e5e4e0 -5%, #efeeea 11%, #fafaf8 19%, #fdfdfb 36%, #efefec 43%, #efefec 46%, #fbfbf9 54%, #fafaf8 73%, #efeeeb 83%, #e8e7e4 87%, #eeedea 100%);
+}
+.page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('grain.svg');
+  opacity: .062;
+  pointer-events: none;
+}
+header, footer, .sheet-header, .place, time, button {
+  display: flex;
+  align-items: center;
+}
+header, footer, .sheet-header { justify-content: space-between; }
+header { align-self: start; margin: clamp(1rem, 4.4vh, 3.4rem) 0 1rem; }
+.monogram { width: clamp(2.75rem, 3.65vw, 3.75rem); height: auto; }
+button {
+  color: inherit;
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  min-height: 44px;
+  min-width: 44px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:focus-visible { outline: 2px solid var(--claret); outline-offset: 4px; }
+svg { fill: none; stroke: currentColor; stroke-width: 1.45; }
+.about { font-size: 1rem; gap: .7em; letter-spacing: -.015em; }
+.about svg { color: var(--claret); }
+main { min-width: 0; text-align: center; padding-bottom: clamp(.75rem, 2.75vh, 1.875rem); }
+h1 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--claret);
+  font-weight: 400;
+}
+.visually-hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+.glass {
+  flex: none;
+  position: relative;
+  width: min(75vw, 86rem);
+  aspect-ratio: 4;
+}
+.glass img, .glass::before, .glass::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.glass img { display: block; font-size: clamp(2rem, 10vw, 11rem); }
+.glass::before {
+  content: '';
+  background: url('refraction.webp') center / contain no-repeat;
+  opacity: .69;
+  mix-blend-mode: multiply;
+}
+.description {
+  font: 350 clamp(1.65rem, 2.05vw, 2.4rem)/1.24 Newsreader, Georgia, serif;
+  letter-spacing: -.025em;
+  margin: clamp(.75rem, 1.85vw, 2.15rem) auto 0;
+  text-wrap: balance;
+}
+footer {
+  align-self: end;
+  margin-top: 1.75rem;
+  padding: clamp(1.3rem, 3.35vh, 2.75rem) 0 clamp(1.7rem, 4.25vh, 3rem);
+  color: #554e4a;
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+  border-top: 1px solid #3d28251f;
+  gap: 1rem;
+}
+small { font-size: .8125rem; letter-spacing: .04em; }
+.place { gap: 1.35rem; }
+time { gap: .45rem; }
+time svg { color: var(--claret); stroke-width: 1.35; stroke-linecap: round; }
+dialog {
+  margin: auto;
+  padding: 0;
+  color: var(--ink);
+  border: 1px solid #e5e2de;
+  background: #fdfcf9;
+  width: min(32.5rem, calc(100% - 2.5rem));
+  max-height: calc(100svh - 2.5rem);
+  box-shadow: 0 28px 100px #270e131c;
+}
+dialog::backdrop { background: #33272b24; backdrop-filter: blur(9px); }
+.sheet { padding: clamp(1.5rem, 4.2vw, 3.15rem); }
+.sheet-header { margin-bottom: clamp(2rem, 6vh, 3.75rem); }
+.sheet .monogram { width: 2.65rem; }
+.close { justify-content: center; margin-right: -.8rem; }
+h2 { font: 350 clamp(2rem, 4vw, 2.75rem)/1.1 Newsreader, Georgia, serif; letter-spacing: -.035em; }
+.sheet p { font-size: 1.0625rem; line-height: 1.58; margin-top: 1.25rem; text-wrap: pretty; }
+.sheet strong { color: var(--claret); font-weight: 400; }
+@media (max-width: 55rem) {
+  .glass { width: 91vw; }
+  .description { font-size: clamp(1.35rem, 3vw, 1.65rem); margin-top: 1.35rem; }
+}
+@media (max-width: 38rem) {
+  .glass { width: 108vw; }
+  .description { font-size: clamp(1.14rem, 5.15vw, 1.5rem); margin-top: 1.6rem; }
+  .about { font-size: .9375rem; gap: .5rem; }
+  footer { flex-wrap: wrap; gap: .85rem; font-size: .8125rem; }
+  small { letter-spacing: .02em; }
+  .place { flex-direction: column; align-items: end; gap: .18rem; }
+  time { gap: .3rem; }
+  time svg { height: 14px; width: 14px; }
+}
+@media (max-width: 18.75rem) {
+  footer { flex-direction: column-reverse; }
+  .place { align-items: center; }
+}
+@media (max-height: 32rem) and (orientation: landscape) {
+  header { margin: .75rem 0; }
+  .glass { width: min(70vw, 138vh); }
+  main { padding-bottom: 0; }
+  .description { margin-top: .35rem; font-size: 1.25rem; }
+  footer { margin-top: 1rem; padding: .75rem 0; }
+  .place { flex-direction: row; gap: 1.2rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The glint runs once within the glass. Nothing moves the letterforms. */
+  @supports ((mask-image: url('calyco.webp')) or (-webkit-mask-image: url('calyco.webp'))) {
+    .glass::after {
+      content: '';
+      pointer-events: none;
+      -webkit-mask: url('calyco.webp') center / 100% 100% no-repeat;
+      mask: url('calyco.webp') center / 100% 100% no-repeat;
+      background: linear-gradient(112deg, transparent 41%, #fff8ee08 45%, #fff9ef30 49%, #fffffd12 50%, #fff9ef27 51%, transparent 59%) 105% 50% / 215% 100% no-repeat;
+      animation: reflected-light 3.6s cubic-bezier(.28,.06,.27,1) .24s both;
+    }
+  }
+  @keyframes reflected-light { to { background-position: -5% 50%; } }
+  dialog[open] { animation: reveal .24s ease-out; }
+  @keyframes reveal { from { opacity: 0; } }
+  button, .about svg { transition: color .2s, transform .25s; }
+  button:hover { color: var(--claret); }
+  .about:hover svg { transform: rotate(90deg); }
+}
